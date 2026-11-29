@@ -1,0 +1,17 @@
+{
+  "name": "Mentoria — Kaluf & Gomes",
+  "short_name": "Mentoria K&G",
+  "description": "Gravação de encontros de mentoria, resumos por tópicos e relatório final.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1b33",
+  "theme_color": "#0d1b33",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

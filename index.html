@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1b33">
+<title>Mentoria — Kaluf &amp; Gomes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<script src="config.js"></script>
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b33;--navy2:#16294a;--navy3:#22395f;--gold:#c9a24a;--gold2:#e3c57d;--goldsoft:#f7efdc;--ink:#1b2333;--muted:#6b7385;--line:#e3e6ee;--bg:#f4f5f8;--red:#b4413a;--green:#2f7d5b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--navy3)}
+header.top{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--gold)}
+header.top .logo{height:32px;width:auto;flex:none}
+.emb{display:inline-grid;place-items:center;background:var(--navy);border-radius:12px;padding:8px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.emb img{width:auto;display:block}
+header.top h1{font:700 19px "Playfair Display",serif;margin:0}
+header.top small{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+header.top .sp{flex:1}
+header.top button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#dfe5f0;border-radius:8px;padding:6px 10px;font:500 13px Inter;cursor:pointer}
+main{max-width:920px;margin:0 auto;padding:16px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px;color:var(--navy)}
+.crumb{font-size:13px;margin-bottom:10px}
+.crumb a{text-decoration:none;color:var(--muted)}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pagehead h2{font:700 24px "Playfair Display",serif;color:var(--navy);margin:0}
+.pagehead .sub{color:var(--muted);font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.grid .full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px Inter;color:var(--ink);background:#fbfbfd}
+input:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+textarea.tx{min-height:240px;font-size:14px}
+.btn{border:0;border-radius:10px;padding:10px 15px;font:600 14px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #efd3d0}
+.btn.sm{padding:6px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:24px 10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer;text-decoration:none;color:inherit}
+.item:hover{border-color:var(--gold)}
+.item .num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-weight:700}
+.item .grow{flex:1;min-width:0}
+.item b{color:var(--navy);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--muted);margin-left:4px;white-space:nowrap}
+.badge.ok{background:#e3f1ea;color:var(--green)}
+.badge.gold{background:var(--goldsoft);color:#8a6a1f}
+.progress{height:6px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:var(--gold)}
+/* gravação */
+.rec{width:100%;padding:18px;font-size:17px;border-radius:12px}
+.rec.live{background:var(--red);color:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(180,65,58,.45)}50%{box-shadow:0 0 0 10px rgba(180,65,58,0)}}
+.dot{width:11px;height:11px;border-radius:50%;background:currentColor;display:inline-block}
+.timer{font:700 28px Inter;color:var(--navy);text-align:center;letter-spacing:1px;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.partial{color:var(--muted);font-style:italic;min-height:22px;margin:6px 2px;font-size:14px}
+.speakers{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.speakers button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:600 13px Inter;cursor:pointer;color:var(--navy)}
+.speakers button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hint{font-size:13px;color:#5a4a20;background:var(--goldsoft);border-left:3px solid var(--gold);padding:9px 11px;border-radius:6px;margin:8px 0}
+.hint.red{background:#fbeceb;color:#7a2a24;border-color:var(--red)}
+.status{font-size:12px;color:var(--muted)}
+/* markdown */
+.md h2{font:700 19px "Playfair Display",serif;color:var(--navy);margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--goldsoft)}
+.md h3{font-size:15px;color:var(--navy3);margin:14px 0 6px}
+.md h4,.md h5{font-size:14px;margin:10px 0 4px}
+.md p{margin:6px 0 10px}
+.md ul,.md ol{margin:4px 0 10px;padding-left:22px}
+.md li{margin-bottom:4px}
+.md ul.check{list-style:none;padding-left:4px}
+.md .cb{color:var(--gold);font-size:16px;margin-right:4px}
+.md > :first-child{margin-top:0}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted);padding:18px 4px}
+.spinner{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+.btn .spinner{border-color:rgba(255,255,255,.35);border-top-color:#fff;width:15px;height:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(13,27,51,.55);display:grid;place-items:center;z-index:40;padding:14px}
+.modal .card{width:100%;max-width:560px;margin:0;max-height:92vh;overflow:auto}
+/* login */
+.login{max-width:380px;margin:12vh auto 0;text-align:center}
+.login .logo .emb img{height:52px}
+.login h2{font:700 26px "Playfair Display",serif;color:var(--navy);margin:10px 0 4px}
+/* relatório */
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 38px;max-width:820px;margin:0 auto}
+@media(max-width:640px){.doc{padding:20px 16px}}
+.cover{border-bottom:3px solid var(--gold);padding-bottom:22px;margin-bottom:24px}
+.cover .brand{display:flex;align-items:center;gap:10px;color:var(--navy);font:700 15px "Playfair Display",serif;letter-spacing:.3px}
+.cover .brand .emb{padding:7px 9px}
+.cover .brand .emb img{height:38px}
+.cover h1{font:700 32px "Playfair Display",serif;color:var(--navy);margin:26px 0 6px;line-height:1.15}
+.cover .cli{font-size:18px;color:var(--navy3);font-weight:600}
+.cover dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;font-size:14px}
+.cover dt{color:var(--muted)}
+.cover dd{margin:0}
+.annex-title{font:700 22px "Playfair Display",serif;color:var(--navy);margin:34px 0 4px;padding-top:18px;border-top:3px solid var(--gold)}
+.enc-block{margin-top:22px}
+.enc-head{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.enc-head b{color:var(--gold2)}
+.enc-block .md{padding:4px 6px}
+.doc-foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  html,body{background:#fff}
+  header.top,.noprint,.toast{display:none!important}
+  main{padding:0;max-width:none}
+  .doc{border:0;padding:0;max-width:none}
+  .cover{page-break-after:always;border:0;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
+  .enc-block{page-break-before:always}
+  .annex-title{page-break-before:always;border:0;padding-top:0}
+  .annex-title + .enc-block{page-break-before:avoid}
+  .md h2,.md h3,.enc-head{page-break-after:avoid}
+  .md li,.md p{page-break-inside:avoid}
+  .enc-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top" id="topbar">
+  <img class="logo" src="icones/emblema.png" alt="Kaluf &amp; Gomes">
+  <div><small>Kaluf &amp; Gomes</small><h1>Mentoria</h1></div>
+  <div class="sp"></div>
+  <button id="btnInstalar" class="hidden" style="border-color:var(--gold);color:var(--gold2)">Instalar app</button>
+  <button id="btnSair" class="hidden">Sair</button>
+</header>
+<main id="app"><div class="loading"><span class="spinner"></span>Carregando…</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const S = { ia:false, mentora:'Mentora', gravando:false };
+const LOGO = '<span class="emb"><img src="icones/emblema.png" alt="Kaluf &amp; Gomes"></span>';
+
+// ------------------------------------------------------------ utilidades
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(m, ms=3200){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'), ms); }
+function dataBr(d){ const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d||'—'); }
+function hoje(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function hms(s){ s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0'); }
+function dur(s){ s=+s||0; if(s<60) return s?'< 1 min':''; const h=Math.floor(s/3600), m=Math.round(s%3600/60); return h? `${h}h${String(m).padStart(2,'0')}` : `${m} min`; }
+function busy(btn, on, label){ if(!btn) return; btn.disabled=on; if(on){ btn._h=btn.innerHTML; btn.innerHTML='<span class="spinner"></span>'+esc(label||'Aguarde…'); } else if(btn._h!=null){ btn.innerHTML=btn._h; } }
+function confirmar2(btn, fn, txt='Toque de novo para confirmar'){ if(btn.dataset.c){ fn(); return; } const o=btn.textContent; btn.dataset.c=1; btn.textContent=txt; setTimeout(()=>{ delete btn.dataset.c; btn.textContent=o; }, 3500); }
+
+const CHAVE_SENHA='mentoria_kg_senha';
+function lerSenha(){ try{ return localStorage.getItem(CHAVE_SENHA)||''; }catch(_){ return S._senha||''; } }
+function guardarSenha(v){ S._senha=v; try{ localStorage.setItem(CHAVE_SENHA,v); }catch(_){} }
+function apagarSenha(){ S._senha=''; try{ localStorage.removeItem(CHAVE_SENHA); }catch(_){} }
+
+async function api(acao, dados={}, senhaTeste){
+  const url = window.API_URL || '';
+  if(!/^https:\/\/script\.google\.com\//.test(url) && !/^http:\/\/127\.0\.0\.1/.test(url)) throw new Error('Falta colocar o link do Apps Script no arquivo config.js.');
+  const senha = senhaTeste!=null ? senhaTeste : (S._senha || lerSenha());
+  let r;
+  try{
+    r = await fetch(url, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({}, dados, {acao, senha})) });
+  }catch(e){ throw new Error('Sem conexão com o servidor. Verifique a internet.'); }
+  let j={}; try{ j = await r.json(); }catch(_){ j={erro:'O servidor não respondeu direito. Confira se o Apps Script está publicado com acesso para “Qualquer pessoa”.'}; }
+  if(j.auth && senhaTeste==null){ apagarSenha(); telaLogin(j.erro); throw new Error(j.erro||'Entre novamente'); }
+  if(j.erro) throw new Error(j.erro);
+  return j;
+}
+
+// Markdown simples -> HTML (títulos, listas, checklist, negrito)
+function md(src){
+  const lines = esc(src||'').split(/\r?\n/); let h='', list=null;
+  const inl = s => s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g,'$1<em>$2</em>');
+  const close = () => { if(list){ h+='</'+list.split('.')[0]+'>'; list=null; } };
+  const open = t => { if(list!==t){ close(); h += t==='ul.check' ? '<ul class="check">' : '<'+t+'>'; list=t; } };
+  for(const raw of lines){
+    const l = raw.trim(); let m;
+    if(!l){ close(); continue; }
+    if((m=l.match(/^(#{1,5})\s+(.*)$/))){ close(); const n=Math.min(Math.max(m[1].length,2)+0,5); h+=`<h${n}>${inl(m[2])}</h${n}>`; continue; }
+    if((m=l.match(/^[-*•]\s+\[( |x|X)\]\s*(.*)$/))){ open('ul.check'); h+=`<li><span class="cb">${m[1].trim()?'☑':'☐'}</span>${inl(m[2])}</li>`; continue; }
+    if((m=l.match(/^[-*•]\s+(.*)$/))){ open('ul'); h+=`<li>${inl(m[1])}</li>`; continue; }
+    if((m=l.match(/^\d+[.)]\s+(.*)$/))){ open('ol'); h+=`<li>${inl(m[1])}</li>`; continue; }
+    if(/^(-{3,}|\*{3,}|_{3,})$/.test(l)){ close(); h+='<hr>'; continue; }
+    close(); h+=`<p>${inl(l)}</p>`;
+  }
+  close(); return h;
+}
+
+// ------------------------------------------------------------ rotas
+let rotaAtual = '';
+window.addEventListener('hashchange', () => {
+  if(S.gravando && location.hash !== rotaAtual){
+    if(!confirm('A gravação está em andamento. Sair desta tela vai parar a gravação. Continuar?')){ history.replaceState(null,'',rotaAtual); return; }
+    Rec.parar();
+  }
+  rotear();
+});
+window.addEventListener('beforeunload', e => { if(S.gravando){ e.preventDefault(); e.returnValue=''; } });
+
+function rotear(){
+  rotaAtual = location.hash || '#/';
+  const p = rotaAtual.replace(/^#\/?/,'').split('/');
+  window.scrollTo(0,0);
+  if(p[0]==='cliente' && p[1]) return telaCliente(decodeURIComponent(p[1]));
+  if(p[0]==='encontro' && p[1]) return telaEncontro(decodeURIComponent(p[1]));
+  if(p[0]==='relatorio' && p[1]) return telaRelatorio(decodeURIComponent(p[1]));
+  return telaClientes();
+}
+function carregando(){ app.innerHTML='<div class="loading"><span class="spinner"></span>Carregando…</div>'; }
+function erroTela(e){ app.innerHTML=`<div class="card"><p>${esc(e.message)}</p><a class="btn ghost" href="#/">Voltar ao início</a></div>`; }
+
+// ------------------------------------------------------------ login
+function telaLogin(msg){
+  $('#btnSair').classList.add('hidden');
+  app.innerHTML = `<form class="login card" id="fLogin">
+    <div class="logo">${LOGO}</div>
+    <h2>Mentoria</h2><p class="muted" style="margin-top:0">Acesso restrito Kaluf &amp; Gomes</p>
+    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+    <p class="status" id="lmsg" style="color:var(--red);min-height:18px">${esc(msg && !/expirou/.test(msg)?msg:'')}</p>
+    <button class="btn primary" style="width:100%">Entrar</button></form>`;
+  $('#senha').focus();
+  $('#fLogin').onsubmit = async ev => {
+    ev.preventDefault(); const b=ev.submitter||$('#fLogin button'); busy(b,true,'Entrando…');
+    const v=$('#senha').value;
+    try{ const j=await api('ping',{},v); guardarSenha(v); S.ia=j.ia; $('#btnSair').classList.remove('hidden'); rotear(); }
+    catch(e){ $('#lmsg').textContent=e.message; busy(b,false); }
+  };
+}
+$('#btnSair').onclick = async () => { if(S.gravando){ toast('Pare a gravação antes de sair.'); return; } apagarSenha(); telaLogin(); };
+
+// ------------------------------------------------------------ clientes
+async function telaClientes(){
+  carregando();
+  try{
+    const {clientes} = await api('clientes');
+    app.innerHTML = `<div class="pagehead"><div><h2>Clientes</h2><div class="sub">Programas de mentoria</div></div>
+      <button class="btn gold" id="novoCli">+ Novo cliente</button></div>
+      <div id="lista">${clientes.length ? '' : '<div class="card empty">Nenhum cliente cadastrado ainda.<br>Comece em “+ Novo cliente”.</div>'}</div>`;
+    $('#lista').innerHTML += clientes.map(c => {
+      const prev=+c.previstos, tot=+c.total, pct=prev?Math.min(100,Math.round(tot/prev*100)):0;
+      return `<a class="item" href="#/cliente/${c.id}">
+        <div class="num">${esc((c.nome||'?').trim().charAt(0).toUpperCase())}</div>
+        <div class="grow"><b>${esc(c.nome)}</b>
+          <small>${esc(c.empresa||'')}${c.empresa?' · ':''}${tot} ${tot===1?'encontro':'encontros'}${prev?' de '+prev:''}${c.ultimo?' · último em '+dataBr(c.ultimo):''}</small>
+          ${prev?`<div class="progress"><i style="width:${pct}%"></i></div>`:''}</div>
+        ${c.relatorio_em?'<span class="badge ok">Relatório</span>':''}</a>`; }).join('');
+    $('#novoCli').onclick = () => formCliente();
+  }catch(e){ if(!/Sessão|sessão/.test(e.message)) erroTela(e); }
+}
+
+function formCliente(c){
+  c = c || {};
+  const m = document.createElement('div'); m.className='modal';
+  m.innerHTML = `<form class="card"><h2>${c.id?'Editar cliente':'Novo cliente'}</h2>
+    <div class="grid">
+      <div class="full"><label>Nome do(a) mentorado(a) *</label><input name="nome" required value="${esc(c.nome)}"></div>
+      <div><label>Empresa</label><input name="empresa" value="${esc(c.empresa)}"></div>
+      <div><label>E-mail</label><input name="email" type="email" value="${esc(c.email)}"></div>
+      <div class="full"><label>Objetivo da mentoria</label><textarea name="objetivo" placeholder="Ex.: desenvolver a liderança da equipe de vendas e organizar a rotina de gestão">${esc(c.objetivo)}</textarea></div>
+      <div><label>Nº de encontros previstos</label><input name="previstos" type="number" min="0" max="99" value="${esc(c.previstos||'')}"></div>
+    </div>
+    <div class="row end" style="margin-top:14px"><button type="button" class="btn ghost" data-x>Cancelar</button><button class="btn primary">Salvar</button></div></form>`;
+  document.body.appendChild(m);
+  const f=m.querySelector('form'); f.nome.focus();
+  m.querySelector('[data-x]').onclick=()=>m.remove();
+  m.onclick=e=>{ if(e.target===m) m.remove(); };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); const b=f.querySelector('.btn.primary'); busy(b,true,'Salvando…');
+    try{ const j=await api('cliente_salvar',{id:c.id||0, nome:f.nome.value, empresa:f.empresa.value, email:f.email.value, objetivo:f.objetivo.value, previstos:f.previstos.value});
+      m.remove(); toast('Cliente salvo.'); if(c.id) rotear(); else location.hash='#/cliente/'+j.id; }
+    catch(e){ toast(e.message); busy(b,false); }
+  };
+}
+
+// ------------------------------------------------------------ cliente
+async function telaCliente(id){
+  carregando();
+  try{
+    const {cliente:c, encontros} = await api('cliente',{id});
+    const prev=+c.previstos;
+    app.innerHTML = `<div class="crumb"><a href="#/">← Clientes</a></div>
+      <div class="pagehead"><div><h2>${esc(c.nome)}</h2><div class="sub">${esc(c.empresa||'')}${c.empresa&&c.email?' · ':''}${esc(c.email||'')}</div></div>
+        <div class="row"><button class="btn ghost sm" id="edit">Editar</button><a class="btn gold" href="#/relatorio/${c.id}">Relatório final</a></div></div>
+      ${c.objetivo?`<div class="card"><label>Objetivo da mentoria</label><div>${esc(c.objetivo).replace(/\n/g,'<br>')}</div></div>`:''}
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">Encontros <span class="muted" style="font-weight:500;font-size:14px">${encontros.length}${prev?' de '+prev:''}</span></h2>
+          <button class="btn primary" id="novoEnc">+ Novo encontro</button></div>
+        <div id="encs">${encontros.length?'':'<div class="empty">Nenhum encontro ainda.</div>'}</div>
+      </div>
+      <div class="row noprint" style="margin-top:20px"><button class="btn danger sm" id="delCli">Excluir cliente e todos os encontros</button></div>`;
+    $('#encs').innerHTML = encontros.map((e,i)=>`<a class="item" href="#/encontro/${e.id}">
+        <div class="num">${i+1}</div>
+        <div class="grow"><b>${esc(e.titulo||'Encontro sem título')}</b><small>${dataBr(e.data)}${+e.duracao?' · '+dur(e.duracao):''}</small></div>
+        ${+e.tem_resumo?'<span class="badge ok">Resumo ✓</span>':(+e.tam?'<span class="badge gold">Gravado</span>':'<span class="badge">Vazio</span>')}</a>`).join('');
+    $('#edit').onclick=()=>formCliente(c);
+    $('#novoEnc').onclick=()=>formEncontro(c, encontros.length+1);
+    $('#delCli').onclick=ev=>confirmar2(ev.target, async()=>{ try{ await api('cliente_excluir',{id}); toast('Cliente excluído.'); location.hash='#/'; }catch(e){ toast(e.message); } }, 'Tem certeza? Toque de novo para excluir tudo');
+  }catch(e){ if(!/sessão/i.test(e.message)) erroTela(e); }
+}
+
+function formEncontro(c, n){
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<form class="card"><h2>Encontro ${n} — ${esc(c.nome)}</h2>
+    <div class="grid"><div><label>Data do encontro</label><input type="date" name="data" value="${hoje()}" required></div>
+    <div><label>Título do encontro</label><input name="titulo" placeholder="Ex.: Diagnóstico e metas" required></div></div>
+    <div class="row end" style="margin-top:14px"><button type="button" class="btn ghost" data-x>Cancelar</button><button class="btn primary">Criar e ir para a gravação</button></div></form>`;
+  document.body.appendChild(m);
+  const f=m.querySelector('form'); f.titulo.focus();
+  m.querySelector('[data-x]').onclick=()=>m.remove(); m.onclick=e=>{ if(e.target===m) m.remove(); };
+  f.onsubmit=async ev=>{ ev.preventDefault(); const b=f.querySelector('.btn.primary'); busy(b,true,'Criando…');
+    try{ const j=await api('encontro_salvar',{cliente_id:c.id, data:f.data.value, titulo:f.titulo.value}); m.remove(); location.hash='#/encontro/'+j.id; }
+    catch(e){ toast(e.message); busy(b,false); } };
+}
+
+// ------------------------------------------------------------ gravação
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const Rec = {
+  rec:null, inicio:0, base:0, tick:null, salvarTimer:null, lock:null, media:null, chunks:[], audioUrl:null,
+  async iniciar(){
+    if(!SR) return;
+    const E = Enc.atual; if(!E) return;
+    this.base = +E.duracao || 0; this.inicio = Date.now();
+    S.gravando = true; this.ui(true);
+    const r = new SR(); this.rec=r;
+    r.lang='pt-BR'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+    r.onresult = ev => { let parcial='';
+      for(let i=ev.resultIndex;i<ev.results.length;i++){ const t=ev.results[i][0].transcript; if(ev.results[i].isFinal) Enc.adicionar(t); else parcial+=t; }
+      const p=$('#partial'); if(p) p.textContent=parcial; };
+    r.onerror = ev => {
+      if(ev.error==='not-allowed' || ev.error==='service-not-allowed'){ toast('O navegador bloqueou o microfone. Libere o acesso no cadeado ao lado do endereço.',6000); this.parar(); }
+      else if(ev.error==='audio-capture'){ toast('Nenhum microfone encontrado.',5000); this.parar(); }
+      else if(ev.error==='network'){ const st=$('#recStatus'); if(st) st.textContent='Conexão instável — tentando continuar…'; }
+    };
+    r.onend = () => { if(S.gravando && this.rec===r){ setTimeout(()=>{ if(S.gravando && this.rec===r){ try{ r.start(); }catch(_){} } }, 300); } };
+    try{ r.start(); }catch(e){ toast('Não consegui iniciar o microfone.'); this.parar(); return; }
+    this.tick = setInterval(()=>{ const t=$('#timer'); if(t) t.textContent=hms(this.segundos()); }, 1000);
+    this.salvarTimer = setInterval(()=>Enc.salvar(true), 20000);
+    try{ if('wakeLock' in navigator) this.lock = await navigator.wakeLock.request('screen'); }catch(_){}
+    if($('#optAudio') && $('#optAudio').checked) this.gravarAudio();
+  },
+  segundos(){ return this.base + (S.gravando ? (Date.now()-this.inicio)/1000 : 0); },
+  async parar(){
+    if(!S.gravando) return;
+    const seg = Math.round(this.segundos());
+    S.gravando=false; const r=this.rec; this.rec=null;
+    try{ r && r.stop(); }catch(_){}
+    clearInterval(this.tick); clearInterval(this.salvarTimer);
+    try{ this.lock && this.lock.release(); }catch(_){} this.lock=null;
+    if(this.media && this.media.state!=='inactive'){ try{ this.media.stop(); }catch(_){} }
+    if(Enc.atual) Enc.atual.duracao = seg;
+    this.ui(false);
+    setTimeout(()=>Enc.salvar(false), 700); // espera as últimas palavras
+  },
+  async gravarAudio(){
+    try{
+      const st = await navigator.mediaDevices.getUserMedia({audio:true});
+      this.chunks=[]; const mr=new MediaRecorder(st); this.media=mr;
+      mr.ondataavailable=e=>{ if(e.data.size) this.chunks.push(e.data); };
+      mr.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); const blob=new Blob(this.chunks,{type:mr.mimeType||'audio/webm'});
+        if(this.audioUrl) URL.revokeObjectURL(this.audioUrl); this.audioUrl=URL.createObjectURL(blob);
+        const a=$('#audioLink'); if(a){ const ext=(mr.mimeType||'').includes('mp4')?'m4a':'webm'; a.href=this.audioUrl; a.download=`encontro-${Enc.atual?Enc.atual.id:''}-${hoje()}.${ext}`; a.classList.remove('hidden'); } };
+      mr.start(5000);
+    }catch(_){ toast('Não foi possível gravar o áudio de backup — a transcrição continua.'); }
+  },
+  ui(on){
+    const b=$('#btnRec'); if(!b) return;
+    b.classList.toggle('live',on); b.classList.toggle('primary',!on);
+    b.innerHTML = on ? '<span class="dot"></span>Gravando — toque para parar' : '<span class="dot"></span>'+(+(Enc.atual&&Enc.atual.duracao)?'Continuar gravando':'Começar a gravar');
+    const st=$('#recStatus'); if(st) st.textContent = on ? 'Mantenha esta tela aberta durante o encontro.' : '';
+    if(!on){ const p=$('#partial'); if(p) p.textContent=''; }
+    const oa=$('#optAudio'); if(oa) oa.disabled=on;
+  }
+};
+
+// ------------------------------------------------------------ encontro
+const Enc = {
+  atual:null, cliente:null, ultimaFala:0, sujo:false, salvando:false,
+  adicionar(t){
+    t=(t||'').trim(); if(!t) return;
+    const ta=$('#tx'); if(!ta) return;
+    const agoraMs=Date.now(), pausa = this.ultimaFala && (agoraMs - this.ultimaFala) > 2500;
+    this.ultimaFala = agoraMs;
+    let add='';
+    if(ta.value.trim() && pausa) add = /\n\s*$/.test(ta.value) ? '\n' : '\n\n';   // pausa = novo parágrafo
+    else if(ta.value && !/\s$/.test(ta.value)) add=' ';
+    if(!/[.!?…]$/.test(t)) t += '.';
+    ta.value += add + t.charAt(0).toUpperCase()+t.slice(1);
+    ta.scrollTop = ta.scrollHeight;
+    this.marcar();
+  },
+  marcar(){ this.sujo=true; const ta=$('#tx'); if(ta && this.atual){ try{ localStorage.setItem('mentoria_tx_'+this.atual.id, ta.value); }catch(_){} this.contar(); } },
+  contar(){ const ta=$('#tx'), w=$('#wc'); if(ta&&w){ const n=(ta.value.match(/\S+/g)||[]).length; w.textContent=n+(n===1?' palavra':' palavras'); } },
+  async salvar(silencioso){
+    const ta=$('#tx'); if(!ta || !this.atual || this.salvando) return;
+    if(!this.sujo && silencioso) return;
+    this.salvando=true; const st=$('#saveSt');
+    const corpo={id:this.atual.id, transcricao:ta.value};
+    if(this.atual.duracao!=null) corpo.duracao=Math.round(S.gravando?Rec.segundos():this.atual.duracao);
+    try{ await api('encontro_salvar',corpo); this.sujo=false; this.atual.transcricao=ta.value;
+      try{ localStorage.removeItem('mentoria_tx_'+this.atual.id); }catch(_){}
+      if(st) st.textContent='Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); if(!silencioso) toast('Transcrição salva.'); }
+    catch(e){ if(st) st.textContent='Não salvou ainda (cópia guardada neste aparelho)'; if(!silencioso) toast(e.message); }
+    finally{ this.salvando=false; }
+  }
+};
+
+async function telaEncontro(id){
+  carregando();
+  try{
+    const {encontro:e, cliente:c, numero} = await api('encontro',{id});
+    Enc.atual=e; Enc.cliente=c; Enc.sujo=false; Enc.ultimaFala=0;
+    let backup=null; try{ backup=localStorage.getItem('mentoria_tx_'+e.id); }catch(_){}
+    const temBackup = backup && backup.length > (e.transcricao||'').length;
+    app.innerHTML = `<div class="crumb"><a href="#/cliente/${c.id}">← ${esc(c.nome)}</a></div>
+    <div class="pagehead"><div><h2>Encontro ${numero}${+c.previstos?' <span class="muted" style="font:500 15px Inter">de '+c.previstos+'</span>':''}</h2><div class="sub">${esc(c.nome)}${c.empresa?' · '+esc(c.empresa):''}</div></div></div>
+
+    <div class="card"><div class="grid">
+      <div><label>Data</label><input type="date" id="eData" value="${esc(e.data)}"></div>
+      <div><label>Título do encontro</label><input id="eTitulo" value="${esc(e.titulo)}" placeholder="Ex.: Comunicação com a equipe"></div>
+    </div></div>
+
+    <div class="card">
+      <h2>Gravação</h2>
+      ${SR ? '' : `<div class="hint red">Este navegador não faz transcrição por voz. Use o <b>Google Chrome</b> (computador ou Android) ou o <b>Microsoft Edge</b>. No iPhone, abra pelo Safari atualizado ou use o microfone do teclado direto no campo da transcrição.</div>`}
+      <p class="status" style="margin:0">É só gravar e conversar naturalmente — não precisa marcar quem fala. No resumo, a IA identifica pelo contexto o que veio da mentora e o que veio do(a) mentorado(a).</p>
+      <div class="timer" id="timer">${hms(+e.duracao||0)}</div>
+      <button class="btn primary rec" id="btnRec" ${SR?'':'disabled'}><span class="dot"></span>${+e.duracao?'Continuar gravando':'Começar a gravar'}</button>
+      <div class="status" id="recStatus" style="text-align:center;margin-top:6px"></div>
+      <div class="partial" id="partial"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:13px;margin:4px 0 0"><input type="checkbox" id="optAudio" style="width:auto"> Guardar também o áudio neste aparelho (backup para baixar ao final)</label>
+      <a id="audioLink" class="btn ghost sm hidden" style="margin-top:8px">⬇ Baixar áudio do encontro</a>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Transcrição</h2><span class="status" id="wc"></span></div>
+      ${temBackup?`<div class="hint">Há um texto mais recente guardado neste aparelho que não chegou a ser salvo. <button class="btn sm gold" id="restaurar">Recuperar</button></div>`:''}
+      <p class="status" style="margin:4px 0 8px">Você pode corrigir, completar ou colar texto aqui. O app salva sozinho durante a gravação.</p>
+      <textarea class="tx" id="tx" placeholder="O que for falado aparece aqui…">${esc(e.transcricao)}</textarea>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="status" id="saveSt"></span><button class="btn ghost sm" id="btnSalvarTx">Salvar transcrição</button></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Resumo por tópicos</h2>
+        <div class="row" id="resActs"></div></div>
+      <div id="resumoBox"></div>
+    </div>
+    <div class="row noprint" style="margin-top:20px"><button class="btn danger sm" id="delEnc">Excluir este encontro</button></div>`;
+
+    Enc.contar();
+    // dados do encontro
+    const salvarCampo = async (k,v) => { try{ await api('encontro_salvar',{id:e.id,[k]:v}); e[k]=v; toast('Salvo.',1500); }catch(err){ toast(err.message); } };
+    $('#eData').onchange = ev => salvarCampo('data', ev.target.value);
+    $('#eTitulo').onchange = ev => salvarCampo('titulo', ev.target.value);
+    // gravação
+    $('#btnRec').onclick = () => S.gravando ? Rec.parar() : Rec.iniciar();
+    // transcrição
+    $('#tx').addEventListener('input', () => Enc.marcar());
+    $('#tx').addEventListener('blur', () => { if(!S.gravando && Enc.sujo) Enc.salvar(true); });
+    $('#btnSalvarTx').onclick = () => { Enc.sujo=true; Enc.salvar(false); };
+    if(temBackup) $('#restaurar').onclick = ev => { $('#tx').value=backup; Enc.marcar(); Enc.salvar(false); ev.target.closest('.hint').remove(); };
+    $('#delEnc').onclick = ev => confirmar2(ev.target, async()=>{ try{ await api('encontro_excluir',{id:e.id}); try{localStorage.removeItem('mentoria_tx_'+e.id);}catch(_){} toast('Encontro excluído.'); location.hash='#/cliente/'+c.id; }catch(err){ toast(err.message); } });
+    // resumo
+    blocoResumo(e);
+  }catch(err){ if(!/sessão/i.test(err.message)) erroTela(err); }
+}
+
+function blocoResumo(e){
+  const box=$('#resumoBox'), acts=$('#resActs');
+  const ver = () => {
+    acts.innerHTML = e.resumo ? `<button class="btn ghost sm" id="rEdit">Editar</button><button class="btn ghost sm" id="rGerar">${S.ia?'Gerar de novo':'Refazer'}</button>` : '';
+    if(e.resumo){ box.innerHTML = `<div class="md">${md(e.resumo)}</div>`; }
+    else if(S.ia){
+      box.innerHTML = `<p class="muted" style="margin-top:0">Quando o encontro terminar, gere o resumo organizado por tópicos, com aprendizados, decisões, tarefas e próximos passos.</p>
+        <button class="btn gold" id="rGerar">✦ Gerar resumo por tópicos</button>`;
+    } else manual();
+    const g=$('#rGerar'); if(g) g.onclick = () => S.ia ? gerar(g) : manual();
+    const ed=$('#rEdit'); if(ed) ed.onclick = editar;
+  };
+  const gerar = async btn => {
+    if(S.gravando){ toast('Pare a gravação antes de gerar o resumo.'); return; }
+    if(Enc.sujo) await Enc.salvar(true);
+    busy(btn,true,'Resumindo… (pode levar 1 min)');
+    try{ const j=await api('resumir',{id:e.id}); e.resumo=j.resumo; ver(); toast('Resumo pronto.'); }
+    catch(err){ toast(err.message,6000); busy(btn,false); }
+  };
+  const editar = () => {
+    acts.innerHTML='';
+    box.innerHTML = `<p class="status" style="margin-top:0">Use ## para títulos, ### para subtítulos e - para itens.</p>
+      <textarea id="rTx" style="min-height:340px;font-size:14px">${esc(e.resumo)}</textarea>
+      <div class="row end" style="margin-top:8px"><button class="btn ghost" id="rCanc">Cancelar</button><button class="btn primary" id="rSalvar">Salvar resumo</button></div>`;
+    $('#rCanc').onclick = ver;
+    $('#rSalvar').onclick = async ev => { busy(ev.target,true,'Salvando…'); const v=$('#rTx').value.trim();
+      try{ await api('encontro_salvar',{id:e.id, resumo:v}); e.resumo=v; ver(); toast('Resumo salvo.'); }catch(err){ toast(err.message); busy(ev.target,false); } };
+  };
+  const manual = () => {
+    acts.innerHTML = e.resumo ? '<button class="btn ghost sm" id="rVolta">Voltar</button>' : '';
+    box.innerHTML = `<div class="hint">A IA automática não está configurada. Faça assim:
+        <ol style="margin:6px 0 0;padding-left:20px"><li>Toque em <b>Copiar pedido</b>.</li><li>Cole numa conversa no Claude e envie.</li><li>Copie a resposta e cole abaixo.</li></ol></div>
+      <button class="btn gold" id="rCopiar">Copiar pedido para o Claude</button>
+      <textarea id="rTx" style="min-height:200px;margin-top:10px;font-size:14px" placeholder="Cole aqui a resposta do Claude">${esc(e.resumo)}</textarea>
+      <div class="row end" style="margin-top:8px"><button class="btn primary" id="rSalvar">Salvar resumo</button></div>`;
+    const v=$('#rVolta'); if(v) v.onclick=ver;
+    $('#rCopiar').onclick = async ev => { if(Enc.sujo) await Enc.salvar(true); busy(ev.target,true,'Preparando…');
+      try{ const j=await api('pedido_resumo',{id:e.id}); await copiar(j.pedido); toast('Pedido copiado. Cole no Claude.'); }catch(err){ toast(err.message,5000); } finally{ busy(ev.target,false); } };
+    $('#rSalvar').onclick = async ev => { const val=$('#rTx').value.trim(); if(!val){ toast('Cole o resumo primeiro.'); return; } busy(ev.target,true,'Salvando…');
+      try{ await api('encontro_salvar',{id:e.id, resumo:val}); e.resumo=val; ver(); toast('Resumo salvo.'); }catch(err){ toast(err.message); busy(ev.target,false); } };
+  };
+  ver();
+}
+
+async function copiar(t){
+  try{ await navigator.clipboard.writeText(t); return; }catch(_){}
+  const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }finally{ ta.remove(); }
+}
+
+// ------------------------------------------------------------ relatório
+async function telaRelatorio(id){
+  carregando();
+  try{
+    const {cliente:c, encontros:E} = await api('relatorio',{id});
+    const semResumo = E.filter(e=>!(e.resumo||'').trim()).length;
+    const periodo = E.length ? (E[0].data===E[E.length-1].data ? dataBr(E[0].data) : dataBr(E[0].data)+' a '+dataBr(E[E.length-1].data)) : '—';
+    const totalMin = E.reduce((s,e)=>s+(+e.duracao||0),0);
+    app.innerHTML = `<div class="crumb noprint"><a href="#/cliente/${c.id}">← ${esc(c.nome)}</a></div>
+      <div class="card noprint">
+        <div class="row" style="justify-content:space-between">
+          <div><h2 style="margin:0 0 4px">Relatório final</h2><div class="status">${c.relatorio_em?'Análise gerada em '+dataBr(c.relatorio_em)+' '+esc(String(c.relatorio_em).slice(11,16)):'A análise consolidada ainda não foi gerada.'}</div></div>
+          <div class="row" id="relActs"></div>
+        </div>
+        ${semResumo && E.length?`<div class="hint">${semResumo} ${semResumo===1?'encontro está':'encontros estão'} sem resumo. Gere os resumos antes para o relatório ficar completo (o anexo usa os resumos de cada encontro).</div>`:''}
+        <div id="relEdit"></div>
+      </div>
+      <article class="doc" id="doc">
+        <section class="cover">
+          <div class="brand">${LOGO}<span>Kaluf &amp; Gomes<br><small style="font:500 11px Inter;color:var(--muted);letter-spacing:1px">SOLUÇÕES EMPRESARIAIS</small></span></div>
+          <h1>Relatório Final de Mentoria</h1>
+          <div class="cli">${esc(c.nome)}${c.empresa?' — '+esc(c.empresa):''}</div>
+          <dl>
+            <dt>Período</dt><dd>${periodo}</dd>
+            <dt>Encontros</dt><dd>${E.length}${+c.previstos?' de '+c.previstos+' previstos':''}${totalMin>=60?' · '+dur(totalMin)+' de conversa':''}</dd>
+            ${c.objetivo?`<dt>Objetivo</dt><dd>${esc(c.objetivo).replace(/\n/g,'<br>')}</dd>`:''}
+            <dt>Emissão</dt><dd>${dataBr(hoje())}</dd>
+          </dl>
+        </section>
+        <section class="md" id="relCorpo">${c.relatorio?md(c.relatorio.replace(/^#\s+.*\n/,'')):'<p class="muted noprint">Toque em “Gerar análise consolidada” para criar esta parte.</p>'}</section>
+        ${E.length?`<h2 class="annex-title">Resumo de cada encontro</h2>`:''}
+        ${E.map((e,i)=>`<section class="enc-block"><div class="enc-head"><b>Encontro ${i+1}</b><span>${dataBr(e.data)}</span><span>— ${esc(e.titulo||'Sem título')}</span></div>
+          <div class="md">${(e.resumo||'').trim()?md(e.resumo):'<p class="muted">Resumo não gerado para este encontro.</p>'}</div></section>`).join('')}
+        <div class="doc-foot">Kaluf &amp; Gomes Soluções Empresariais · kalufegomes.com.br · Documento confidencial</div>
+      </article>`;
+    const acts=$('#relActs');
+    const botoes = () => {
+      acts.innerHTML = `${S.ia?`<button class="btn gold" id="relGerar">${c.relatorio?'Atualizar análise':'✦ Gerar análise consolidada'}</button>`:`<button class="btn gold" id="relManual">${c.relatorio?'Refazer pelo Claude':'Montar pelo Claude'}</button>`}
+        ${c.relatorio?'<button class="btn ghost" id="relEditar">Editar</button>':''}
+        <button class="btn primary" id="relPrint">Imprimir / salvar PDF</button>`;
+      const g=$('#relGerar'); if(g) g.onclick=async()=>{ if(!E.length){ toast('Ainda não há encontros.'); return; } busy(g,true,'Gerando… (até 2 min)');
+        try{ const j=await api('gerar_relatorio',{id}); c.relatorio=j.relatorio; c.relatorio_em=j.relatorio_em; toast('Relatório gerado.'); telaRelatorio(id); }catch(err){ toast(err.message,6000); busy(g,false); } };
+      const mn=$('#relManual'); if(mn) mn.onclick=()=>editor(true);
+      const ed=$('#relEditar'); if(ed) ed.onclick=()=>editor(false);
+      $('#relPrint').onclick=()=>window.print();
+    };
+    const editor = (manual) => {
+      acts.innerHTML='';
+      $('#relEdit').innerHTML = `${manual?`<div class="hint" style="margin-top:12px">1. Toque em <b>Copiar pedido</b> · 2. Cole no Claude e envie · 3. Cole a resposta abaixo.</div>
+          <button class="btn gold" id="relCopiar">Copiar pedido para o Claude</button>`:''}
+        <textarea id="relTx" style="min-height:340px;margin-top:10px;font-size:14px" placeholder="Análise consolidada em Markdown">${esc(c.relatorio||'')}</textarea>
+        <div class="row end" style="margin-top:8px"><button class="btn ghost" id="relCanc">Cancelar</button><button class="btn primary" id="relSalvar">Salvar</button></div>`;
+      const cp=$('#relCopiar'); if(cp) cp.onclick=async()=>{ busy(cp,true,'Preparando…'); try{ const j=await api('pedido_relatorio',{id}); await copiar(j.pedido); toast('Pedido copiado. Cole no Claude.'); }catch(err){ toast(err.message,5000); } finally{ busy(cp,false); } };
+      $('#relCanc').onclick=()=>{ $('#relEdit').innerHTML=''; botoes(); };
+      $('#relSalvar').onclick=async ev=>{ busy(ev.target,true,'Salvando…'); const v=$('#relTx').value.trim();
+        try{ await api('relatorio_salvar',{id, relatorio:v}); toast('Relatório salvo.'); telaRelatorio(id); }catch(err){ toast(err.message); busy(ev.target,false); } };
+    };
+    botoes();
+  }catch(err){ if(!/sessão/i.test(err.message)) erroTela(err); }
+}
+
+// ------------------------------------------------------------ app instalável
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+let pedidoInstalar=null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar=e; $('#btnInstalar').classList.remove('hidden'); });
+window.addEventListener('appinstalled', () => { $('#btnInstalar').classList.add('hidden'); toast('App instalado! Procure o ícone “Mentoria K&G” no celular.'); });
+$('#btnInstalar').onclick = async () => { if(!pedidoInstalar) return; pedidoInstalar.prompt(); try{ await pedidoInstalar.userChoice; }catch(_){} pedidoInstalar=null; $('#btnInstalar').classList.add('hidden'); };
+
+// ------------------------------------------------------------ início
+(async () => {
+  if(!lerSenha()){ telaLogin(); return; }
+  try{ const j=await api('ping'); S.ia=j.ia; $('#btnSair').classList.remove('hidden'); rotear(); }
+  catch(e){ if(!lerSenha()) return; app.innerHTML=`<div class="card"><b>Não consegui falar com o servidor.</b><p class="muted">${esc(e.message)}</p><button class="btn ghost" onclick="location.reload()">Tentar de novo</button></div>`; }
+})();
+</script>
+</body>
+</html>
